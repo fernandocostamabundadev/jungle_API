@@ -6,6 +6,7 @@ import { LoggerModule } from 'nestjs-pino';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { HealthModule } from './modules/health/health.module';
+import { WalletModule } from './modules/wallet/wallet.module';
 import mikroOrmConfig from './shared/config/mikro-orm.config';
 
 function generateCorrelationId(
@@ -37,6 +38,7 @@ function generateCorrelationId(
     }),
     MikroOrmModule.forRoot(mikroOrmConfig),
     HealthModule,
+    WalletModule,
   ],
   controllers: [AppController],
   providers: [AppService],
