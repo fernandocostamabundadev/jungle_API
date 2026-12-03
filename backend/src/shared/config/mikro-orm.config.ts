@@ -1,0 +1,34 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { ReflectMetadataProvider } from '@mikro-orm/core';
+import { Migrator } from '@mikro-orm/migrations';
+import { defineConfig } from '@mikro-orm/postgresql';
+import { Wallet } from '../../modules/wallet/entities/wallet.entity';
+
+const envFilePath = resolve(__dirname, '../../../.env');
+if (existsSync(envFilePath)) {
+  process.loadEnvFile(envFilePath);
+}
+
+const clientUrl = process.env.DATABASE_URL;
+if (!clientUrl) {
+  throw new Error('DATABASE_URL must be set before initializing MikroORM.');
+}
+
+export default defineConfig({
+  clientUrl,
+  metadataProvider: ReflectMetadataProvider,
+  entities: [Wallet],
+  entitiesTs: [Wallet],
+  discovery: {
+    warnWhenNoEntities: false,
+  },
+  extensions: [Migrator],
+  migrations: {
+    path: './dist/migrations',
+    pathTs: './src/migrations',
+    transactional: true,
+    allOrNothing: true,
+  },
+  debug: false,
+});
