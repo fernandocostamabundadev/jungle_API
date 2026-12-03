@@ -4,6 +4,9 @@ import { ReflectMetadataProvider } from '@mikro-orm/core';
 import { Migrator } from '@mikro-orm/migrations';
 import { defineConfig } from '@mikro-orm/postgresql';
 import { Wallet } from '../../modules/wallet/entities/wallet.entity';
+import { WalletLedgerEntry } from '../../modules/wallet/entities/wallet-ledger-entry.entity';
+import { InboxMessage } from '../../modules/wagering/entities/inbox-message.entity';
+import { WagerTransaction } from '../../modules/wagering/entities/wager-transaction.entity';
 
 const envFilePath = resolve(__dirname, '../../../.env');
 if (existsSync(envFilePath)) {
@@ -18,8 +21,8 @@ if (!clientUrl) {
 export default defineConfig({
   clientUrl,
   metadataProvider: ReflectMetadataProvider,
-  entities: [Wallet],
-  entitiesTs: [Wallet],
+  entities: [Wallet, WalletLedgerEntry, InboxMessage, WagerTransaction],
+  entitiesTs: [Wallet, WalletLedgerEntry, InboxMessage, WagerTransaction],
   discovery: {
     warnWhenNoEntities: false,
   },
